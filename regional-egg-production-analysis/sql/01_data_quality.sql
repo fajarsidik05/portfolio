@@ -1,22 +1,23 @@
 /*
-PROJECT: Regional Egg Production Analysis
-DATA QUALITY CHECKS
+PROJECT / PROYEK:
+Regional Egg Production Analysis / Analisis Produksi Telur Regional
+DATA QUALITY CHECKS / PEMERIKSAAN KUALITAS DATA
 Database: PostgreSQL
 
-Purpose:
-Review dataset structure and quality before conducting
-production trend and regional performance analysis.
+Purpose / Tujuan:
+Review dataset structure and quality before production analysis.
+Memeriksa struktur dan kualitas dataset sebelum analisis produksi.
 
-Tables:
+Tables / Tabel:
 - produksi_telur
 - ref_wilayah
 
-Business key:
+Business key / Kunci bisnis:
 (kode_kabupaten_kota, jenis_unggas, tahun)
 */
 
 
--- 1. Dataset size
+-- 1. Dataset size / Ukuran dataset
 SELECT
     COUNT(*) AS total_records,
     COUNT(DISTINCT kode_kabupaten_kota) AS region_count,
@@ -25,7 +26,7 @@ SELECT
 FROM produksi_telur;
 
 
--- 2. Available years
+-- 2. Available years / Tahun yang tersedia
 SELECT
     tahun,
     COUNT(*) AS record_count
@@ -34,7 +35,7 @@ GROUP BY tahun
 ORDER BY tahun;
 
 
--- 3. Production records by poultry type
+-- 3. Production records by poultry type / Jumlah data berdasarkan jenis unggas
 SELECT
     jenis_unggas,
     COUNT(*) AS record_count
@@ -43,7 +44,7 @@ GROUP BY jenis_unggas
 ORDER BY jenis_unggas;
 
 
--- 4. Check missing values in production table
+-- 4. Check missing values / Memeriksa nilai kosong pada tabel produksi
 SELECT
     COUNT(*) FILTER (WHERE id IS NULL) AS null_id,
     COUNT(*) FILTER (WHERE kode_kabupaten_kota IS NULL) AS null_region_code,
@@ -54,7 +55,7 @@ SELECT
 FROM produksi_telur;
 
 
--- 5. Check duplicate business keys
+-- 5. Check duplicate business keys / Memeriksa duplikasi kunci bisnis
 SELECT
     kode_kabupaten_kota,
     jenis_unggas,
@@ -69,7 +70,7 @@ HAVING COUNT(*) > 1
 ORDER BY duplicate_count DESC;
 
 
--- 6. Check unit consistency
+-- 6. Check unit consistency / Memeriksa konsistensi satuan
 SELECT
     satuan,
     COUNT(*) AS record_count
@@ -78,7 +79,7 @@ GROUP BY satuan
 ORDER BY record_count DESC;
 
 
--- 7. Check negative production values
+-- 7. Check negative production values / Memeriksa nilai produksi negatif
 SELECT
     COUNT(*) AS negative_record_count,
     MIN(jumlah_produksi) AS minimum_production
@@ -86,7 +87,7 @@ FROM produksi_telur
 WHERE jumlah_produksi < 0;
 
 
--- 8. Review zero-production records
+-- 8. Review zero-production records / Meninjau catatan produksi nol
 SELECT
     COUNT(*) AS zero_record_count,
     ROUND(
@@ -97,7 +98,7 @@ FROM produksi_telur
 WHERE jumlah_produksi = 0;
 
 
--- 9. Check whether production region codes match the reference table
+-- 9. Check unmatched region codes / Memeriksa kode wilayah yang tidak cocok
 SELECT
     p.kode_kabupaten_kota,
     COUNT(*) AS unmatched_record_count
@@ -109,7 +110,7 @@ GROUP BY p.kode_kabupaten_kota
 ORDER BY unmatched_record_count DESC;
 
 
--- 10. Check reference table key uniqueness
+-- 10. Check reference table key uniqueness / Memeriksa keunikan kunci tabel referensi
 SELECT
     kode_kabupaten_kota,
     COUNT(*) AS record_count
@@ -120,26 +121,34 @@ ORDER BY record_count DESC;
 
 
 /*
-DATA QUALITY SUMMARY:
+DATA QUALITY SUMMARY / RINGKASAN KUALITAS DATA:
 
 The dataset contains 1,215 production records covering
 27 regions, 5 poultry types, and 9 years (2018–2026).
+Dataset berisi 1.215 catatan produksi dari 27 wilayah,
+5 jenis unggas, dan 9 tahun (2018–2026).
 
-The expected number of records for a complete region,
-poultry type, and year panel is:
+Expected complete panel:
 27 regions x 5 poultry types x 9 years = 1,215 records.
+Ekspektasi panel lengkap:
+27 wilayah x 5 jenis unggas x 9 tahun = 1.215 catatan.
 
-Previous checks found:
-- No missing values across the production table.
-- No duplicate region-poultry-year business keys.
-- One consistent unit: TON.
-- No negative production values.
-- 172 zero-production records.
+Previous checks found / Pemeriksaan sebelumnya menemukan:
+- No missing values / Tidak ada nilai kosong.
+- No duplicate business keys / Tidak ada duplikasi kunci bisnis.
+- One consistent unit: TON / Satu satuan yang konsisten: TON.
+- No negative production values / Tidak ada nilai produksi negatif.
+- 172 zero-production records / Terdapat 172 catatan produksi nol.
 
-Zero values are retained for analysis and should not
-automatically be treated as missing data. Their meaning
-should be verified against source metadata.
+Zero values are retained and should not automatically be
+treated as missing data. Their meaning should be verified
+against source metadata.
+Nilai nol tetap dipertahankan dan tidak otomatis dianggap
+sebagai data hilang. Maknanya perlu diverifikasi melalui
+metadata sumber.
 
 The 2026 period is excluded from the main 2023–2025
 comparison until full-year coverage is confirmed.
+Periode 2026 tidak dimasukkan dalam perbandingan utama
+2023–2025 sampai cakupan satu tahun penuh terkonfirmasi.
 */
