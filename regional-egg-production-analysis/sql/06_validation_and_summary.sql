@@ -95,7 +95,6 @@ WITH total_langsung AS (
     WHERE tahun BETWEEN 2018 AND 2025
     GROUP BY tahun
 ),
-
 total_wilayah AS (
     SELECT
         p.tahun,
@@ -106,7 +105,6 @@ total_wilayah AS (
     WHERE p.tahun BETWEEN 2018 AND 2025
     GROUP BY p.tahun
 )
-
 SELECT
     COALESCE(td.tahun, tw.tahun) AS tahun,
     ROUND(td.total_provinsi_langsung, 2) AS total_provinsi_langsung,
@@ -151,7 +149,6 @@ WITH produksi_kombinasi AS (
     WHERE tahun IN (2023, 2025)
     GROUP BY kode_kabupaten_kota, jenis_unggas
 ),
-
 perubahan AS (
     SELECT
         kode_kabupaten_kota,
@@ -161,7 +158,6 @@ perubahan AS (
         produksi_2025 - produksi_2023 AS perubahan_ton
     FROM produksi_kombinasi
 )
-
 SELECT
     COUNT(*) AS jumlah_kombinasi,
     COUNT(*) FILTER (
@@ -203,7 +199,6 @@ WITH kombinasi AS (
     FROM produksi_telur
     WHERE tahun IN (2023, 2025)
 ),
-
 pasangan_tahun AS (
     SELECT
         k.kode_kabupaten_kota,
@@ -220,7 +215,6 @@ pasangan_tahun AS (
        AND k.jenis_unggas = p25.jenis_unggas
        AND p25.tahun = 2025
 )
-
 SELECT
     COUNT(*) AS total_kombinasi,
     COUNT(*) FILTER (
@@ -256,7 +250,6 @@ WITH total_provinsi AS (
     FROM produksi_telur
     WHERE tahun IN (2023, 2025)
 ),
-
 produksi_wilayah AS (
     SELECT
         w.nama_kabupaten_kota,
@@ -270,7 +263,6 @@ produksi_wilayah AS (
     WHERE p.tahun IN (2023, 2025)
     GROUP BY w.nama_kabupaten_kota
 ),
-
 perubahan_wilayah AS (
     SELECT
         nama_kabupaten_kota,
@@ -279,7 +271,6 @@ perubahan_wilayah AS (
         produksi_2025 - produksi_2023 AS perubahan_ton
     FROM produksi_wilayah
 ),
-
 indikator AS (
     SELECT
         'TOTAL_PRODUKSI'::text AS indikator,
@@ -288,9 +279,7 @@ indikator AS (
         produksi_2025 AS nilai_2025,
         produksi_2025 - produksi_2023 AS perubahan
     FROM total_provinsi
-
     UNION ALL
-
     SELECT
         'KENAIKAN_TERBESAR',
         nama_kabupaten_kota,
@@ -303,9 +292,7 @@ indikator AS (
         ORDER BY perubahan_ton DESC
         LIMIT 1
     ) AS wilayah_naik
-
     UNION ALL
-
     SELECT
         'PENURUNAN_TERBESAR',
         nama_kabupaten_kota,
@@ -319,7 +306,6 @@ indikator AS (
         LIMIT 1
     ) AS wilayah_turun
 )
-
 SELECT
     indikator,
     kategori,

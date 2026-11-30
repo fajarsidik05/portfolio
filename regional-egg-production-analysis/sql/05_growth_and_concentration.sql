@@ -48,7 +48,6 @@ WITH produksi_tahunan AS (
     WHERE tahun BETWEEN 2018 AND 2025
     GROUP BY tahun
 ),
-
 pertumbuhan AS (
     SELECT
         tahun,
@@ -57,7 +56,6 @@ pertumbuhan AS (
             AS produksi_tahun_sebelumnya
     FROM produksi_tahunan
 )
-
 SELECT
     tahun,
     ROUND(produksi_tahun_sebelumnya, 2)
@@ -110,7 +108,6 @@ WITH produksi_wilayah AS (
         w.kode_kabupaten_kota,
         w.nama_kabupaten_kota
 ),
-
 peringkat_wilayah AS (
     SELECT
         kode_kabupaten_kota,
@@ -121,7 +118,6 @@ peringkat_wilayah AS (
             AS peringkat_produksi
     FROM produksi_wilayah
 )
-
 SELECT
     peringkat_produksi,
     nama_kabupaten_kota,
@@ -171,7 +167,6 @@ WITH produksi_wilayah_tahunan AS (
         w.kode_kabupaten_kota,
         w.nama_kabupaten_kota
 ),
-
 peringkat AS (
     SELECT
         tahun,
@@ -183,7 +178,6 @@ peringkat AS (
         ) AS peringkat
     FROM produksi_wilayah_tahunan
 ),
-
 ringkasan AS (
     SELECT
         tahun,
@@ -195,7 +189,6 @@ ringkasan AS (
     FROM peringkat
     GROUP BY tahun
 )
-
 SELECT
     tahun,
     ROUND(total_provinsi, 2) AS total_provinsi_ton,
@@ -253,7 +246,6 @@ WITH produksi_wilayah AS (
         w.kode_kabupaten_kota,
         w.nama_kabupaten_kota
 ),
-
 perubahan_wilayah AS (
     SELECT
         kode_kabupaten_kota,
@@ -263,13 +255,11 @@ perubahan_wilayah AS (
         produksi_2025 - produksi_2023 AS perubahan_ton
     FROM produksi_wilayah
 ),
-
 perubahan_provinsi AS (
     SELECT
         SUM(perubahan_ton) AS perubahan_bersih_provinsi
     FROM perubahan_wilayah
 )
-
 SELECT
     pw.nama_kabupaten_kota,
     ROUND(pw.produksi_2023, 2) AS produksi_2023_ton,
@@ -320,7 +310,6 @@ WITH produksi_wilayah AS (
         p.tahun,
         w.kode_kabupaten_kota
 ),
-
 pangsa_wilayah AS (
     SELECT
         tahun,
@@ -331,7 +320,6 @@ pangsa_wilayah AS (
         ) AS produksi_provinsi
     FROM produksi_wilayah
 ),
-
 hhi_tahunan AS (
     SELECT
         tahun,
@@ -345,7 +333,6 @@ hhi_tahunan AS (
     FROM pangsa_wilayah
     GROUP BY tahun
 )
-
 SELECT
     tahun,
     ROUND(nilai_hhi, 2) AS hhi_konsentrasi_wilayah

@@ -68,7 +68,6 @@ WITH produksi_perbandingan AS (
     WHERE tahun IN (2023, 2025)
     GROUP BY jenis_unggas
 )
-
 SELECT
     jenis_unggas,
     ROUND(produksi_2023, 2) AS produksi_2023_ton,
@@ -109,7 +108,6 @@ WITH produksi_jenis AS (
     WHERE tahun IN (2023, 2025)
     GROUP BY tahun, jenis_unggas
 ),
-
 total_tahunan AS (
     SELECT
         tahun,
@@ -118,7 +116,6 @@ total_tahunan AS (
         SUM(produksi_jenis) OVER (PARTITION BY tahun) AS total_provinsi
     FROM produksi_jenis
 )
-
 SELECT
     tahun,
     jenis_unggas,

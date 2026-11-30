@@ -122,7 +122,6 @@ WITH produksi_wilayah AS (
         w.kode_kabupaten_kota,
         w.nama_kabupaten_kota
 )
-
 SELECT
     nama_kabupaten_kota,
     ROUND(produksi_2023, 2) AS produksi_2023_ton,
@@ -163,7 +162,6 @@ WITH produksi_wilayah AS (
     WHERE p.tahun IN (2023, 2025)
     GROUP BY w.nama_kabupaten_kota
 )
-
 SELECT
     nama_kabupaten_kota,
     ROUND(produksi_2023, 2) AS produksi_2023_ton,
@@ -200,7 +198,6 @@ WITH produksi_wilayah AS (
     WHERE p.tahun IN (2023, 2025)
     GROUP BY w.nama_kabupaten_kota
 )
-
 SELECT
     nama_kabupaten_kota,
     ROUND(produksi_2023, 2) AS produksi_2023_ton,

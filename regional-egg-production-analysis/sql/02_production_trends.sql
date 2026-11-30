@@ -97,7 +97,6 @@ WITH produksi_unggas AS (
         tahun,
         jenis_unggas
 ),
-
 kontribusi AS (
     SELECT
         tahun,
@@ -108,7 +107,6 @@ kontribusi AS (
         ) AS total_produksi_tahunan
     FROM produksi_unggas
 )
-
 SELECT
     tahun,
     jenis_unggas,
@@ -157,21 +155,17 @@ WITH produksi_tahunan AS (
         tahun,
         jenis_unggas
 ),
-
 perubahan_tahunan AS (
     SELECT
         tahun,
         jenis_unggas,
         total_produksi,
-
         LAG(total_produksi) OVER (
             PARTITION BY jenis_unggas
             ORDER BY tahun
         ) AS produksi_tahun_sebelumnya
-
     FROM produksi_tahunan
 )
-
 SELECT
     tahun,
     jenis_unggas,
@@ -181,14 +175,12 @@ SELECT
         total_produksi - produksi_tahun_sebelumnya,
         2
     ) AS perubahan_produksi,
-
     ROUND(
         (total_produksi - produksi_tahun_sebelumnya)
         * 100.0
         / NULLIF(produksi_tahun_sebelumnya, 0),
         2
     ) AS pertumbuhan_persen
-
 FROM perubahan_tahunan
 ORDER BY
     jenis_unggas,
