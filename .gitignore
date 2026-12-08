@@ -1,0 +1,16 @@
+# File sistem operasi
+.DS_Store
+Thumbs.db
+
+# File rahasia / konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# File log dan sementara
+*.log
+*.tmp
+*.swp
+
+# Dependensi JavaScript (jika nanti menggunakan Node.js)
+node_modules/
